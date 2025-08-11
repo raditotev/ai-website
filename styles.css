@@ -63,9 +63,6 @@ body {
       transparent
     ),
     linear-gradient(135deg, #132034 0%, #1a2a44 60%, #132034 100%);
-  will-change: transform;
-  transform: translateZ(0);
-  transition: transform 0.1s ease-out;
 }
 
 .hero__content {
@@ -168,9 +165,6 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  will-change: transform;
-  transition: transform 0.1s ease-out;
-  transform: none !important;
 }
 
 .section__title {
@@ -183,7 +177,6 @@ body {
 #services {
   min-height: 100vh !important;
   height: 100vh !important;
-  transform: none !important;
 }
 
 /* Cards */
@@ -412,9 +405,6 @@ body {
       transparent
     ),
     linear-gradient(135deg, #132034 0%, #1a2a44 60%, #132034 100%);
-  will-change: transform;
-  transform: translateZ(0);
-  transition: transform 0.1s ease-out;
 }
 .sub-hero__content {
   position: relative;
@@ -439,8 +429,6 @@ body {
 
 .content-section {
   padding: 56px 0;
-  will-change: transform;
-  transition: transform 0.1s ease-out;
 }
 .content-section__title {
   font-size: 1.35rem;

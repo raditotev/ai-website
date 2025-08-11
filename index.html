@@ -88,8 +88,8 @@
     </script>
   </head>
   <body>
-    <header class="hero" role="banner" data-parallax>
-      <div class="hero__bg" aria-hidden="true" data-parallax-bg></div>
+    <header class="hero" role="banner">
+      <div class="hero__bg" aria-hidden="true"></div>
       <div class="container hero__content">
         <h1 class="hero__title">
           Empower Your Business with Cutting-Edge AI Solutions
@@ -275,16 +275,6 @@
           setTimeout(() => ripple.remove(), 600)
         })
       })
-
-      // Subtle parallax effect
-      const hero = document.querySelector('[data-parallax]')
-      const heroBg = document.querySelector('[data-parallax-bg]')
-      if (hero && heroBg) {
-        window.addEventListener('scroll', () => {
-          const y = window.scrollY * 0.2
-          heroBg.style.transform = `translateY(${y}px)`
-        })
-      }
 
       // Analytics events
       const getStarted = document.getElementById('get-started')
