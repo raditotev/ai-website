@@ -1,0 +1,35 @@
+---
+export interface Props {
+  id: string;
+  icon: string;
+  title: string;
+  description: string;
+  bullets: string[];
+  href: string;
+}
+
+const { id, icon, title, description, bullets, href } = Astro.props;
+---
+
+<a
+  href={href}
+  class="card-link"
+  aria-label={`Learn more about ${title}`}
+>
+  <article class="card reveal" id={id}>
+    <div class="card__icon" aria-hidden="true">
+      <span class="material-icons">{icon}</span>
+    </div>
+    <h3 class="card__title">
+      {title}
+    </h3>
+    <p class="card__desc">
+      {description}
+    </p>
+    <ul class="card__bullets">
+      {bullets.map((bullet) => (
+        <li>{bullet}</li>
+      ))}
+    </ul>
+  </article>
+</a>

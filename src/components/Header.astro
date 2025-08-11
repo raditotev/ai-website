@@ -1,0 +1,64 @@
+---
+export interface Props {
+  variant?: 'hero' | 'sub-hero';
+  title: string;
+  subtitle: string;
+  ctaText?: string;
+  ctaHref?: string;
+  breadcrumbs?: Array<{ text: string; href?: string }>;
+}
+
+const {
+  variant = 'hero',
+  title,
+  subtitle,
+  ctaText,
+  ctaHref,
+  breadcrumbs
+} = Astro.props;
+
+const isHero = variant === 'hero';
+const isSubHero = variant === 'sub-hero';
+---
+
+<header class={variant} role="banner">
+  <div class={`${variant}__bg`} aria-hidden="true"></div>
+  <div class={`container ${variant}__content`}>
+    {breadcrumbs && (
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        {breadcrumbs.map((crumb, index) => (
+          <>
+            {crumb.href ? (
+              <a href={crumb.href}>{crumb.text}</a>
+            ) : (
+              <span aria-current="page">{crumb.text}</span>
+            )}
+            {index < breadcrumbs.length - 1 && (
+              <span class="breadcrumbs__sep">›</span>
+            )}
+          </>
+        ))}
+      </nav>
+    )}
+
+    <h1 class={`${variant}__title`}>
+      {title}
+    </h1>
+    <p class={`${variant}__subtitle`}>
+      {subtitle}
+    </p>
+
+    {ctaText && ctaHref && (
+      <div class="cta-group">
+        <a
+          id={isHero ? 'get-started' : 'request-demo'}
+          class={`btn ${isHero ? 'btn-primary' : 'btn-primary'} ripple`}
+          href={ctaHref}
+          aria-label={ctaText}
+        >
+          {ctaText}
+        </a>
+      </div>
+    )}
+  </div>
+</header>

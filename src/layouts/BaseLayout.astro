@@ -1,0 +1,165 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogUrl?: string;
+  structuredData?: object;
+}
+
+const {
+  title,
+  description,
+  ogImage = "/assets/qr-code.png",
+  ogUrl = "https://radi.pro",
+  structuredData
+} = Astro.props;
+
+const currentYear = new Date().getFullYear();
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Favicons -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/assets/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/assets/favicon/favicon-16x16.png"
+    />
+    <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico" />
+    <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+
+    <!-- Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Radi Totev" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Structured Data -->
+    {structuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
+
+    <!-- External CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css"
+      integrity="sha512-NmLkDIU1C/C88wi324HBc+S2kLhi08PN5GDeUVVVC/BVt/9Izdsc9SVeVfA1UZbY3sHUlDSyRXhCzHfr6hmPPw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/styles.css" />
+
+    <!-- Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-VKSNF8B0V8"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || []
+      function gtag() {
+        dataLayer.push(arguments)
+      }
+      gtag('js', new Date())
+      gtag('config', 'G-VKSNF8B0V8')
+    </script>
+  </head>
+  <body>
+    <slot />
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="container footer__inner">
+        <span>© {currentYear} Radi Totev — AI Services</span>
+      </div>
+    </footer>
+
+    <!-- Common Scripts -->
+    <script>
+      // Scroll reveal animations
+      const revealElements = document.querySelectorAll('.reveal, .card, .usecase-card, .panel')
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible')
+              io.unobserve(entry.target)
+            }
+          })
+        },
+        { threshold: 0.2 }
+      )
+      revealElements.forEach((el) => io.observe(el))
+
+      // Ripple effect for buttons
+      document.querySelectorAll('.ripple').forEach((btn) => {
+        btn.addEventListener('click', function (e) {
+          const rect = this.getBoundingClientRect()
+          const ripple = document.createElement('span')
+          ripple.className = 'ripple-circle'
+          ripple.style.left = e.clientX - rect.left + 'px'
+          ripple.style.top = e.clientY - rect.top + 'px'
+          this.appendChild(ripple)
+          setTimeout(() => ripple.remove(), 600)
+        })
+      })
+
+      // Analytics events
+      function track(id, name) {
+        const el = document.getElementById(id)
+        if (!el) return
+        el.addEventListener('click', () => {
+          if (typeof gtag === 'function') {
+            gtag('event', name, { event_category: 'engagement' })
+          }
+        })
+      }
+
+      // Track common elements
+      track('get-started', 'get_started_click')
+      track('request-demo', 'request_demo_click')
+
+      document.querySelectorAll('.card-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (typeof gtag === 'function') {
+            gtag('event', 'learn_more_click', { event_category: 'engagement' })
+          }
+        })
+      })
+    </script>
+  </body>
+</html>

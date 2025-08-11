@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import ContactForm from '../../components/ContactForm.astro';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "RAG with Company Data",
+  "provider": {
+    "@type": "Organization",
+    "name": "Radi Totev — AI Services",
+    "url": "https://radi.pro"
+  },
+  "areaServed": "Global"
+};
+
+const breadcrumbs = [
+  { text: "Home", href: "/" },
+  { text: "Services", href: "/#services" },
+  { text: "RAG with Company Data" }
+];
+
+const useCases = [
+  {
+    icon: "description",
+    title: "Document Q&A",
+    description: "Ask questions about contracts, reports, and documentation to get instant, accurate answers."
+  },
+  {
+    icon: "email",
+    title: "Email Intelligence",
+    description: "Search through email archives and communications to find relevant information quickly."
+  },
+  {
+    icon: "database",
+    title: "Knowledge Base",
+    description: "Transform your internal documentation into an intelligent, searchable knowledge system."
+  }
+];
+---
+
+<BaseLayout
+  title="RAG with Company Data | Chat with Your Data, Instantly"
+  description="Unlock the full potential of your business data with Retrieval Augmented Generation (RAG) solutions. Transform unstructured data into an intuitive, AI-powered chat interface."
+  ogUrl="https://radi.pro/services/rag-with-company-data"
+  structuredData={structuredData}
+>
+  <Header
+    variant="sub-hero"
+    title="Chat with Your Data, Instantly"
+    subtitle="Unlock the full potential of your business data with Retrieval Augmented Generation (RAG) solutions."
+    ctaText="Request a Demo"
+    ctaHref="#contact"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <main id="main" class="main" role="main">
+    <section class="content-section">
+      <div class="container grid-two-col">
+        <div class="panel">
+          <h2 class="content-section__title">
+            RAG: Your Data, AI-Powered
+          </h2>
+          <p>
+            Unlock the full potential of your business data with Retrieval
+            Augmented Generation (RAG) solutions. This will transform your
+            unstructured data—documents, emails, knowledge bases, and
+            more—into an intuitive, AI-powered chat interface. Ask
+            questions in plain language and get accurate, contextually
+            relevant answers instantly. No more digging through files or
+            searching through databases - your data becomes conversational
+            and accessible to everyone in your organization.
+          </p>
+          <ul class="benefits-list" aria-label="Key features">
+            <li>Instant access to insights from your data.</li>
+            <li>Reduced operational costs through automation.</li>
+            <li>User-friendly interface requiring no technical expertise.</li>
+            <li>Secure access to your company's knowledge base.</li>
+            <li>Scalable solution that grows with your data.</li>
+          </ul>
+        </div>
+        <aside class="panel contact-card">
+          <h3 class="content-section__title">Why Choose RAG</h3>
+          <ul class="benefits-list">
+            <li>Transform static documents into interactive knowledge.</li>
+            <li>Reduce time spent searching for information.</li>
+            <li>Improve decision-making with instant data access.</li>
+            <li>Enable self-service for common questions.</li>
+            <li>Maintain data security and access controls.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <h2 class="content-section__title">Use Cases</h2>
+        <div class="usecase-cards">
+          {useCases.map((usecase) => (
+            <div class="usecase-card">
+              <div class="usecase-card__icon" aria-hidden="true">
+                <span class="material-icons">{usecase.icon}</span>
+              </div>
+              <div class="usecase-card__title">{usecase.title}</div>
+              <p class="usecase-card__desc">
+                {usecase.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <ContactForm
+      title="Ready to Chat with Your Data?"
+      description="Contact our team to explore how RAG can transform your business data into an intelligent, conversational knowledge system."
+      emailSubject="Request a Demo | RAG with Company Data"
+      emailBodyPrefix="Hi Radi,\n\nWe'd like to request a demo for RAG with Company Data.\n\n"
+    />
+  </main>
+</BaseLayout>
+
+<script>
+  // Track service page interactions
+  document.querySelectorAll('.btn, .card__link').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (typeof gtag === 'function') {
+        gtag('event', 'subpage_click', {
+          event_category: 'engagement',
+          event_label: 'rag_with_company_data',
+        });
+      }
+    });
+  });
+</script>

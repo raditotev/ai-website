@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import ContactForm from '../../components/ContactForm.astro';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Custom Fine-tuned Large Language Models",
+  "provider": {
+    "@type": "Organization",
+    "name": "Radi Totev — AI Services",
+    "url": "https://radi.pro"
+  },
+  "areaServed": "Global"
+};
+
+const breadcrumbs = [
+  { text: "Home", href: "/" },
+  { text: "Services", href: "/#services" },
+  { text: "Custom Fine-tuned LLMs" }
+];
+
+const useCases = [
+  {
+    icon: "support_agent",
+    title: "Customer Support",
+    description: "AI chatbots that understand your products, policies, and customer service workflows."
+  },
+  {
+    icon: "article",
+    title: "Content Creation",
+    description: "Generate marketing copy, product descriptions, and documentation in your brand voice."
+  },
+  {
+    icon: "analytics",
+    title: "Data Analysis",
+    description: "Process and analyze your business data with industry-specific insights and terminology."
+  }
+];
+---
+
+<BaseLayout
+  title="Custom Fine-tuned LLMs | AI Tailored to Your Business"
+  description="Transform your operations with custom fine-tuned Large Language Models designed specifically for your company workflows, industry terminology, and business goals."
+  ogUrl="https://radi.pro/services/custom-fine-tuned-llms"
+  structuredData={structuredData}
+>
+  <Header
+    variant="sub-hero"
+    title="AI Tailored to Your Business Needs"
+    subtitle="Transform your operations with custom fine-tuned Large Language Models designed specifically for your company."
+    ctaText="Request a Demo"
+    ctaHref="#contact"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <main id="main" class="main" role="main">
+    <section class="content-section">
+      <div class="container grid-two-col">
+        <div class="panel">
+          <h2 class="content-section__title">
+            Custom Fine-tuned LLMs: Precision Meets Performance
+          </h2>
+          <p>
+            Transform your operations with custom fine-tuned Large
+            Language Models designed specifically for your company. I will
+            work closely with you to fine-tune state-of-the-art LLMs,
+            aligning them with your unique workflows, industry
+            terminology, and business goals. From customer support
+            chatbots to automated content creation, your tailored LLMs
+            will deliver precise, context-aware results that drive
+            efficiency and innovation.
+          </p>
+          <ul class="benefits-list" aria-label="Key features">
+            <li>Highly relevant outputs aligned with your brand and industry.</li>
+            <li>Improved accuracy through fine-tuning on your proprietary data.</li>
+            <li>Faster deployment with expert guidance and support.</li>
+            <li>Seamless integration with your existing systems and workflows.</li>
+            <li>Ongoing optimization and model updates as your business evolves.</li>
+          </ul>
+        </div>
+        <aside class="panel contact-card">
+          <h3 class="content-section__title">Why Choose Custom Fine-tuning</h3>
+          <ul class="benefits-list">
+            <li>Models that speak your business language.</li>
+            <li>Higher accuracy on domain-specific tasks.</li>
+            <li>Reduced training time and computational costs.</li>
+            <li>Better alignment with your company's values and goals.</li>
+            <li>Competitive advantage through proprietary AI capabilities.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <h2 class="content-section__title">Use Cases</h2>
+        <div class="usecase-cards">
+          {useCases.map((usecase) => (
+            <div class="usecase-card">
+              <div class="usecase-card__icon" aria-hidden="true">
+                <span class="material-icons">{usecase.icon}</span>
+              </div>
+              <div class="usecase-card__title">{usecase.title}</div>
+              <p class="usecase-card__desc">
+                {usecase.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <ContactForm
+      title="Ready to Customize Your AI?"
+      description="Contact our team to explore how custom fine-tuned LLMs can transform your business operations."
+      emailSubject="Request a Demo | Custom Fine-tuned LLMs"
+      emailBodyPrefix="Hi Radi,\n\nWe'd like to request a demo for Custom Fine-tuned LLMs.\n\n"
+    />
+  </main>
+</BaseLayout>
+
+<script>
+  // Track service page interactions
+  document.querySelectorAll('.btn, .card__link').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (typeof gtag === 'function') {
+        gtag('event', 'subpage_click', {
+          event_category: 'engagement',
+          event_label: 'custom_fine_tuned_llms',
+        });
+      }
+    });
+  });
+</script>

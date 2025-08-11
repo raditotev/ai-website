@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import ContactForm from '../../components/ContactForm.astro';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Private Large Language Models",
+  "provider": {
+    "@type": "Organization",
+    "name": "Radi Totev — AI Services",
+    "url": "https://radi.pro"
+  },
+  "areaServed": "Global"
+};
+
+const breadcrumbs = [
+  { text: "Home", href: "/" },
+  { text: "Services", href: "/#services" },
+  { text: "Private LLMs" }
+];
+
+const useCases = [
+  {
+    icon: "security",
+    title: "Legal Firms",
+    description: "Analyze contracts and case documents securely with AI-driven insights, ensuring client confidentiality."
+  },
+  {
+    icon: "local_hospital",
+    title: "Healthcare Providers",
+    description: "Process patient records and research data privately to support diagnostics and compliance."
+  },
+  {
+    icon: "trending_up",
+    title: "Financial Services",
+    description: "Generate secure reports and automate compliance checks without exposing sensitive data."
+  }
+];
+---
+
+<BaseLayout
+  title="Private LLMs | Secure, Scalable, and Tailored AI"
+  description="Private LLMs on dedicated infrastructure: end-to-end encryption, isolation, seamless integration, and expert support for secure AI adoption."
+  ogUrl="https://radi.pro/services/private-llms"
+  structuredData={structuredData}
+>
+  <Header
+    variant="sub-hero"
+    title="Secure Your AI with Private Large Language Models"
+    subtitle="Protect your sensitive data while powering innovation with dedicated, secure AI solutions."
+    ctaText="Request a Demo"
+    ctaHref="#contact"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <main id="main" class="main" role="main">
+    <section class="content-section">
+      <div class="container grid-two-col">
+        <div class="panel">
+          <h2 class="content-section__title">
+            Private LLMs: Secure, Scalable, and Tailored to You
+          </h2>
+          <p>
+            Our Private Large Language Models (LLMs) offer a secure and
+            exclusive AI solution for businesses that prioritize data privacy.
+            Hosted on dedicated, isolated infrastructure, our private LLMs
+            ensure your sensitive information remains protected while
+            delivering powerful text generation, automation, and insights
+            tailored to your industry. Unlike shared platforms, our private
+            LLMs provide end-to-end control, enabling you to leverage advanced
+            AI without compromising security. Our team handles deployment and
+            integration, ensuring seamless performance and scalability for
+            your unique needs.
+          </p>
+          <ul class="benefits-list" aria-label="Key features">
+            <li>End-to-end encryption for maximum data security.</li>
+            <li>Dedicated infrastructure for full control and isolation.</li>
+            <li>Scalable models customized to your industry and workflows.</li>
+            <li>Seamless integration with your existing systems and tools.</li>
+            <li>Ongoing support for optimal performance and updates.</li>
+          </ul>
+        </div>
+        <aside class="panel contact-card">
+          <h3 class="content-section__title">Why Choose Private LLMs</h3>
+          <ul class="benefits-list">
+            <li>Enhanced data privacy with fully isolated environments.</li>
+            <li>Reduced risk of data breaches or leaks.</li>
+            <li>Tailored AI outputs aligned with your business needs.</li>
+            <li>Cost savings through automation of repetitive tasks.</li>
+            <li>Scalable solutions that grow with your company.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <h2 class="content-section__title">Use Cases</h2>
+        <div class="usecase-cards">
+          {useCases.map((usecase) => (
+            <div class="usecase-card">
+              <div class="usecase-card__icon" aria-hidden="true">
+                <span class="material-icons">{usecase.icon}</span>
+              </div>
+              <div class="usecase-card__title">{usecase.title}</div>
+              <p class="usecase-card__desc">
+                {usecase.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <ContactForm
+      title="Ready to Secure Your AI?"
+      description="Contact our team to explore how Private LLMs can safeguard your data while driving innovation."
+      emailSubject="Request a Demo | Private LLMs"
+      emailBodyPrefix="Hi Radi,\n\nWe'd like to request a demo for Private LLMs.\n\n"
+    />
+  </main>
+</BaseLayout>
+
+<script>
+  // Track service page interactions
+  document.querySelectorAll('.btn, .card__link').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (typeof gtag === 'function') {
+        gtag('event', 'subpage_click', {
+          event_category: 'engagement',
+          event_label: 'private_llms',
+        });
+      }
+    });
+  });
+</script>

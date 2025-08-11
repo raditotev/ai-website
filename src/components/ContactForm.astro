@@ -1,0 +1,162 @@
+---
+export interface Props {
+  id?: string;
+  title?: string;
+  description?: string;
+  submitText?: string;
+  emailSubject?: string;
+  emailBodyPrefix?: string;
+}
+
+const {
+  id = 'contact',
+  title = 'Ready to Get Started?',
+  description = 'Contact our team to explore how AI solutions can drive efficiency, innovation, and growth for your company.',
+  submitText = 'Submit',
+  emailSubject = 'Request a Demo | AI Services',
+  emailBodyPrefix = 'Hi Radi,\n\nWe\'d like to request a demo.\n\n'
+} = Astro.props;
+---
+
+<section id={id} class="content-section">
+  <div class="container">
+    <div>
+      <h2 class="content-section__title">{title}</h2>
+      <p>{description}</p>
+      <form
+        class="form"
+        onsubmit="return false"
+        aria-label="Contact form"
+      >
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              aria-required="true"
+            />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              aria-required="true"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="company">Company Name</label>
+          <input
+            id="company"
+            name="company"
+            type="text"
+            autocomplete="organization"
+          />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            required
+            aria-required="true"
+          ></textarea>
+        </div>
+        <div class="cta-group">
+          <button
+            id="contact-submit"
+            type="button"
+            class="btn btn-accent ripple"
+          >
+            {submitText}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Form validation and mailto functionality
+  const submit = document.getElementById('contact-submit')
+
+  function setError(el, msg) {
+    if (!el) return
+    el.classList.add('input-error')
+    el.setAttribute('aria-invalid', 'true')
+    let msgEl = el.parentElement.querySelector('.error-message')
+    if (!msgEl) {
+      msgEl = document.createElement('div')
+      msgEl.className = 'error-message'
+      el.parentElement.appendChild(msgEl)
+    }
+    msgEl.textContent = msg
+  }
+
+  function clearError(el) {
+    if (!el) return
+    el.classList.remove('input-error')
+    el.removeAttribute('aria-invalid')
+    const msgEl = el.parentElement.querySelector('.error-message')
+    if (msgEl) msgEl.remove()
+  }
+
+  function validateForm() {
+    const nameEl = document.getElementById('name')
+    const emailEl = document.getElementById('email')
+    const messageEl = document.getElementById('message')
+
+    ;[nameEl, emailEl, messageEl].forEach(clearError)
+    let firstInvalid = null
+
+    if (!nameEl.value.trim()) {
+      setError(nameEl, 'Please enter your name.')
+      firstInvalid = firstInvalid || nameEl
+    }
+
+    const emailVal = emailEl.value.trim()
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)
+    if (!emailVal || !emailOk) {
+      setError(emailEl, 'Enter a valid email address.')
+      firstInvalid = firstInvalid || emailEl
+    }
+
+    if (!messageEl.value.trim()) {
+      setError(messageEl, 'Please add a brief message.')
+      firstInvalid = firstInvalid || messageEl
+    }
+
+    return firstInvalid
+  }
+
+  if (submit) {
+    submit.addEventListener('click', () => {
+      const firstInvalid = validateForm()
+      if (firstInvalid) {
+        firstInvalid.focus()
+        return
+      }
+
+      const name = document.getElementById('name').value.trim()
+      const email = document.getElementById('email').value.trim()
+      const company = (document.getElementById('company') || {}).value.trim()
+      const message = document.getElementById('message').value.trim()
+
+      const subject = encodeURIComponent('${emailSubject}')
+      const body = encodeURIComponent(
+        '${emailBodyPrefix}- Name: ${name}\n- Email: ${email}\n- Company: ${company}\n- Message: ${message}\n\nThanks!'
+      )
+
+      window.location.href = `mailto:raditotev@gmail.com?subject=${subject}&body=${body}`
+    })
+  }
+</script>
