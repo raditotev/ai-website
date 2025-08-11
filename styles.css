@@ -218,6 +218,12 @@ body {
   flex-shrink: 0;
 }
 
+.card__icon .material-icons {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+}
+
 .card__title {
   font-weight: 700;
   font-size: 1.125rem;
@@ -312,11 +318,11 @@ body {
   }
 }
 
-#service-finetune .card__icon svg {
+#service-finetune .card__icon .material-icons {
   transition: transform 600ms ease;
   transform-origin: 50% 50%;
 }
-#service-finetune:hover .card__icon svg {
+#service-finetune:hover .card__icon .material-icons {
   transform: rotate(25deg);
 }
 
@@ -460,6 +466,12 @@ body {
   color: var(--color-gold);
   margin-bottom: 10px;
   display: inline-flex;
+}
+
+.usecase-card__icon .material-icons {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
 }
 .usecase-card__title {
   font-weight: 700;
