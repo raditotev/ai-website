@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
     <link
       rel="apple-touch-icon"
       sizes="180x180"
@@ -21,28 +23,36 @@
     />
     <link rel="manifest" href="./assets/favicon/site.webmanifest" />
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-VKSNF8B0V8"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-
-      gtag('config', 'G-VKSNF8B0V8');
-    </script>
-    <title>Radi's Personal Page</title>
+    <title>
+      AI Solutions for Your Business | Private LLMs, Fine-Tuning, RAG
+    </title>
     <meta
       name="description"
-      content="Radi's personal page, containing contact info and CV download link"
+      content="Empower your business with tailored AI: Private LLMs, custom fine-tuned models, and RAG with your company data. Secure, scalable, and enterprise-ready."
     />
     <meta name="author" content="Radi Totev" />
+    <meta property="og:title" content="AI Solutions for Your Business" />
+    <meta
+      property="og:description"
+      content="Private LLMs, custom fine-tuning, and RAG with your data—secure, scalable, and optimized for your workflows."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://radi.pro" />
+    <meta property="og:image" content="./assets/background.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Radi Totev — AI Services",
+        "url": "https://radi.pro",
+        "sameAs": [
+          "https://github.com/raditotev",
+          "https://www.linkedin.com/in/raditotev/"
+        ]
+      }
+    </script>
+
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css"
@@ -53,108 +63,305 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Corben&family=Roboto:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-VKSNF8B0V8"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || []
+      function gtag() {
+        dataLayer.push(arguments)
+      }
+      gtag('js', new Date())
+      gtag('config', 'G-VKSNF8B0V8')
+    </script>
   </head>
   <body>
-    <div class="overlay">
-      <main>
-        <img
-          class="qr-contact-details"
-          src="./assets/qr-code.png"
-          alt="QR Code"
-        />
-        <h1>Radi Totev</h1>
-        <h4>Software Developer</h4>
-        <a
-          id="download_button"
-          class="button"
-          href="https://drive.google.com/file/d/1BDRv9aPefrta9SYTe5nSZQEKkMUgXOfw/view?usp=sharing"
-          type="button"
-          target="_blank"
-          >Download CV</a
-        >
-        <section>
+    <header class="hero" role="banner" data-parallax>
+      <div class="hero__bg" aria-hidden="true" data-parallax-bg></div>
+      <div class="container hero__content">
+        <h1 class="hero__title">
+          Empower Your Business with Cutting-Edge AI Solutions
+        </h1>
+        <p class="hero__subtitle">
+          Unlock the potential of your data and operations with tailored AI
+          services, designed for efficiency, innovation, and growth.
+        </p>
+        <div class="cta-group">
           <a
-            id="email"
-            href="mailto:raditotev@gmail.com?bcc=me@radi.pro"
-            target="_blank"
+            id="get-started"
+            class="btn btn-primary ripple"
+            aria-label="Get started with AI services"
+            href="#services"
+            onclick="document.getElementById('services').scrollIntoView({ behavior: 'smooth' }); return false;"
+            >Get Started</a
           >
-            <img class="social" src="./assets/email.png" alt="Email icon" />
-          </a>
-          <a id="github" href="https://github.com/raditotev" target="_blank">
-            <img
-              class="social"
-              src="./assets/github-logo.png"
-              alt="Github logo"
-            />
-          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main" role="main">
+      <section
+        id="services"
+        class="services section"
+        aria-labelledby="services-title"
+      >
+        <div class="container">
+          <h2 id="services-title" class="section__title reveal">Services</h2>
+          <div class="cards">
+            <a
+              href="./services/private-llms.html"
+              class="card-link"
+              aria-label="Learn more about Private LLMs"
+            >
+              <article class="card reveal" id="service-private-llm">
+                <div class="card__icon" aria-hidden="true">
+                  <!-- Lock Icon -->
+                  <svg
+                    width="36"
+                    height="36"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M6 10V8a6 6 0 1112 0v2"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                    <rect
+                      x="4"
+                      y="10"
+                      width="16"
+                      height="10"
+                      rx="2"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                    <circle cx="12" cy="15" r="1.5" fill="currentColor" />
+                  </svg>
+                </div>
+                <h3 class="card__title">
+                  Deploy Secure, Private Large Language Models
+                </h3>
+                <p class="card__desc">
+                  Take control of your AI with our private Large Language Model
+                  (LLM) solutions. Designed for businesses prioritizing security
+                  and exclusivity, our private LLMs run on dedicated
+                  infrastructure, ensuring your sensitive data stays protected.
+                  With our expertise, you can deploy advanced AI models tailored
+                  to your industry, enabling powerful text generation,
+                  automation, and insights without compromising privacy.
+                </p>
+                <ul class="card__bullets">
+                  <li>Enhanced data privacy with isolated environments.</li>
+                  <li>Scalable models customized to your specific use case.</li>
+                  <li>Seamless integration with your existing systems.</li>
+                </ul>
+              </article>
+            </a>
+
+            <a
+              href="./services/custom-fine-tuned-llms.html"
+              class="card-link"
+              aria-label="Learn more about custom fine-tuning"
+            >
+              <article class="card reveal" id="service-finetune">
+                <div class="card__icon" aria-hidden="true">
+                  <!-- Gear Icon -->
+                  <svg
+                    width="36"
+                    height="36"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M19 12a7 7 0 01-.12 1.27l1.78 1.38-1.5 2.6-2.14-.56a7.1 7.1 0 01-1.78 1.03l-.32 2.2h-3l-.32-2.2a7.1 7.1 0 01-1.78-1.03l-2.14.56-1.5-2.6 1.78-1.38A7.1 7.1 0 015 12c0-.43.04-.85.12-1.27L3.34 9.35l1.5-2.6 2.14.56c.55-.43 1.15-.78 1.78-1.03L9.18 4h3l.32 2.2c.63.25 1.23.6 1.78 1.03l2.14-.56 1.5 2.6-1.78 1.38c.08.42.12.84.12 1.27z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <h3 class="card__title">AI Tailored to Your Business Needs</h3>
+                <p class="card__desc">
+                  Transform your operations with custom fine-tuned Large
+                  Language Models designed specifically for your company. I will
+                  work closely with you to fine-tune state-of-the-art LLMs,
+                  aligning them with your unique workflows, industry
+                  terminology, and business goals. From customer support
+                  chatbots to automated content creation, your tailored LLMs
+                  will deliver precise, context-aware results that drive
+                  efficiency and innovation.
+                </p>
+                <ul class="card__bullets">
+                  <li>
+                    Highly relevant outputs aligned with your brand and
+                    industry.
+                  </li>
+                  <li>
+                    Improved accuracy through fine-tuning on your proprietary
+                    data.
+                  </li>
+                  <li>Faster deployment with expert guidance.</li>
+                </ul>
+              </article>
+            </a>
+
+            <a
+              href="./services/rag-with-company-data.html"
+              class="card-link"
+              aria-label="Learn more about RAG with your data"
+            >
+              <article class="card reveal" id="service-rag">
+                <div class="card__icon" aria-hidden="true">
+                  <!-- Chat Icon -->
+                  <svg
+                    width="36"
+                    height="36"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M21 12c0 3.866-3.806 7-8.5 7-.93 0-1.82-.12-2.65-.34L3 20l1.58-3.16A6.9 6.9 0 013 12c0-3.866 3.806-7 8.5-7S21 8.134 21 12z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M8 11h8M8 14h5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <h3 class="card__title">Chat with Your Data, Instantly</h3>
+                <p class="card__desc">
+                  Unlock the full potential of your business data with Retrieval
+                  Augmented Generation (RAG) solutions. This will transform your
+                  unstructured data—documents, emails, knowledge bases, and
+                  more—into an intuitive, AI-powered chat interface. Ask
+                  questions in plain language and get accurate, contextually
+                  relevant answers instantly.
+                </p>
+                <ul class="card__bullets">
+                  <li>Instant access to insights from your data.</li>
+                  <li>Reduced operational costs through automation.</li>
+                  <li>
+                    User-friendly interface requiring no technical expertise.
+                  </li>
+                </ul>
+              </article>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="cta" class="cta section" aria-labelledby="cta-title">
+        <div class="cta__bg" aria-hidden="true"></div>
+        <div class="container cta__content">
+          <h2 id="cta-title" class="section__title">
+            Ready to Transform Your Business with AI?
+          </h2>
+          <p class="cta__subtitle">
+            Get in touch today to explore how AI solutions can drive efficiency,
+            innovation, and growth for your company.
+          </p>
           <a
-            id="linkedin"
-            href="https://www.linkedin.com/in/raditotev/"
-            target="_blank"
+            id="request-demo"
+            class="btn btn-accent ripple"
+            href="mailto:raditotev@gmail.com?subject=Request%20a%20Demo%20%7C%20AI%20Services&body=Hi%20Radi%2C%0A%0AWe%E2%80%99d%20like%20to%20request%20a%20demo.%0A%0A-%20Company%20Name%3A%0A-%20Use%20case%3A%0A-%20Preferred%20time%3A%0A%0AThanks!"
+            aria-label="Request a demo via email"
+            >Request a Demo</a
           >
-            <img
-              class="social"
-              src="./assets/linkedin-logo.png"
-              alt="LinkedIn logo"
-            />
-          </a>
-          <a id="blog" href="https://blog.radi.pro/" target="_blank">
-            <img class="social" src="./assets/blog-logo.png" alt="Blog logo" />
-          </a>
-        </section>
-      </main>
-      <footer>
-        <span
-          ><a href="https://www.flaticon.com/free-icons/" title="icons"
-            >Icons by Freepik - Flaticon</a
-          ></span
-        >
-      </footer>
-    </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="container footer__inner">
+        <span>© <span id="year"></span> Radi Totev — AI Services</span>
+      </div>
+    </footer>
+
     <script>
-      const button = document.getElementById('download_button');
-      button.onclick = () => {
-        gtag('event', 'download_cv', {
-          event_category: 'click',
-          event_label: 'Download CV',
-        });
-      };
+      // Current year in footer
+      document.getElementById('year').textContent = new Date().getFullYear()
 
-      const githubLink = document.getElementById('github');
-      githubLink.onclick = () => {
-        gtag('event', 'visit_github', {
-          event_category: 'click',
-          event_label: 'Github Link Clicked',
-        });
-      };
+      // Scroll reveal animations
+      const revealElements = document.querySelectorAll('.reveal, .card')
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible')
+              io.unobserve(entry.target)
+            }
+          })
+        },
+        { threshold: 0.2 }
+      )
+      revealElements.forEach((el) => io.observe(el))
 
-      const linkedInLink = document.getElementById('linkedin');
-      linkedInLink.onclick = () => {
-        gtag('event', 'visit_linkedin', {
-          event_category: 'click',
-          event_label: 'LinkedIn Link Clicked',
-        });
-      };
+      // Ripple effect for buttons
+      document.querySelectorAll('.ripple').forEach((btn) => {
+        btn.addEventListener('click', function (e) {
+          const rect = this.getBoundingClientRect()
+          const ripple = document.createElement('span')
+          ripple.className = 'ripple-circle'
+          ripple.style.left = e.clientX - rect.left + 'px'
+          ripple.style.top = e.clientY - rect.top + 'px'
+          this.appendChild(ripple)
+          setTimeout(() => ripple.remove(), 600)
+        })
+      })
 
-      const blogLink = document.getElementById('blog');
-      blogLink.onclick = () => {
-        gtag('event', 'visit_blog', {
-          event_category: 'click',
-          event_label: 'Blog Link Clicked',
-        });
-      };
+      // Subtle parallax effect
+      const hero = document.querySelector('[data-parallax]')
+      const heroBg = document.querySelector('[data-parallax-bg]')
+      if (hero && heroBg) {
+        window.addEventListener('scroll', () => {
+          const y = window.scrollY * 0.2
+          heroBg.style.transform = `translateY(${y}px)`
+        })
+      }
 
-      const emailLink = document.getElementById('email');
-      emailLink.onclick = () => {
-        gtag('event', 'send_email', {
-          event_category: 'click',
-          event_label: 'Send E-mail Clicked',
-        });
-      };
+      // Analytics events
+      const getStarted = document.getElementById('get-started')
+      const requestDemo = document.getElementById('request-demo')
+      function track(id, name) {
+        const el = document.getElementById(id)
+        if (!el) return
+        el.addEventListener('click', () => {
+          if (typeof gtag === 'function') {
+            gtag('event', name, { event_category: 'engagement' })
+          }
+        })
+      }
+      track('get-started', 'get_started_click')
+      track('request-demo', 'request_demo_click')
+      document.querySelectorAll('.card-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (typeof gtag === 'function') {
+            gtag('event', 'learn_more_click', { event_category: 'engagement' })
+          }
+        })
+      })
     </script>
   </body>
 </html>
