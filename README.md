@@ -102,25 +102,6 @@ This project is configured for GitHub Pages deployment with automatic builds on 
 - Update `public/CNAME` with your domain
 - Configure DNS settings for GitHub Pages
 
-## 📊 Performance
-
-- **Lighthouse Score**: 95+ (Performance, Accessibility, Best Practices, SEO)
-- **First Contentful Paint**: < 1.5s
-- **Largest Contentful Paint**: < 2.5s
-- **Cumulative Layout Shift**: < 0.1
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test with `npm run build`
-5. Submit a pull request
-
 ## 📄 License
 
-This project is proprietary and confidential.
-
-## 🆘 Support
-
-For questions or issues, contact the development team.
+MIT
